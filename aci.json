@@ -1,0 +1,614 @@
+{
+	"info": {
+		"_postman_id": "7c94ef4f-4978-4e0d-acd2-a9c94c72087a",
+		"name": "ACI_TE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "1387563"
+	},
+	"item": [
+		{
+			"name": "Last Login Copy",
+			"protocolProfileBehavior": {
+				"strictSSL": false
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"aaaUser\": {\r\n        \"attributes\": {\r\n            \"name\": \"{{user}}\",\r\n            \"pwd\": \"{{password}}\"\r\n        }\r\n    }\r\n}"
+				},
+				"url": "https://{{apic}}/api/aaaLogin.json"
+			},
+			"response": []
+		},
+		{
+			"name": "create new tenant",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"fvTenant\":{\"attributes\":{\"dn\":\"uni/tn-tenant-1\",\"name\":\"tenant-1\",\"rn\":\"tn-tenant-1\",\"status\":\"created\"},\"children\":[]}}"
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-tenant-1.json"
+			},
+			"response": []
+		},
+		{
+			"name": "create multiple EPGs",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"fvAEPg\": {\r\n    \"attributes\": {\r\n      \"dn\": \"uni/tn-tenant-1/ap-test-ap/epg-{{epgname}}\",\r\n      \"name\": \"{{epgname}}\",\r\n      \"rn\": \"epg-{{epgname}}\",\r\n      \"status\": \"created\"\r\n    },\r\n    \"children\": [{\r\n      \"fvRsBd\": {\r\n        \"attributes\": {\r\n          \"tnFvBDName\": \"BD-sample\",\r\n          \"status\": \"created,modified\"\r\n        },\r\n        \"children\": []\r\n      }\r\n    }]\r\n  }\r\n}"
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-tenant-1/ap-test-ap/epg-{{epgname}}.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Application Profiles",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fvAp\": {\n        \"attributes\": {\n            \"dn\": \"uni/tn-TE/ap-{{approfile}}\",\n            \"name\": \"{{approfile}}\",\n            \"rn\": \"{{approfile}}-AppProf\",\n            \"status\": \"created\"\n        },\n        \"children\": []\n    }\n}"
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-TE.json"
+			},
+			"response": []
+		},
+		{
+			"name": "show VRFs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{apic}}/api/mo/uni/tn-DC.json?query-target=subtree&target-subtree-class=fvCtx",
+					"protocol": "https",
+					"host": [
+						"{{apic}}"
+					],
+					"path": [
+						"api",
+						"mo",
+						"uni",
+						"tn-DC.json"
+					],
+					"query": [
+						{
+							"key": "query-target",
+							"value": "subtree"
+						},
+						{
+							"key": "target-subtree-class",
+							"value": "fvCtx"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Monitor BGP Route-Reflector",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{apic}}/api/node/mo/uni/fabric/bgpInstP-default/rr.json?query-target=subtree&target-subtree-class=bgpRRNodePEp",
+					"protocol": "https",
+					"host": [
+						"{{apic}}"
+					],
+					"path": [
+						"api",
+						"node",
+						"mo",
+						"uni",
+						"fabric",
+						"bgpInstP-default",
+						"rr.json"
+					],
+					"query": [
+						{
+							"key": "query-target",
+							"value": "subtree"
+						},
+						{
+							"key": "target-subtree-class",
+							"value": "bgpRRNodePEp"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Monitor Routed L3-network under specific tenant",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{apic}}/api/mo/uni/tn-TE.json?query-target=subtree&target-subtree-class=l3extOut",
+					"protocol": "https",
+					"host": [
+						"{{apic}}"
+					],
+					"path": [
+						"api",
+						"mo",
+						"uni",
+						"tn-TE.json"
+					],
+					"query": [
+						{
+							"key": "query-target",
+							"value": "subtree"
+						},
+						{
+							"key": "target-subtree-class",
+							"value": "l3extOut"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "L3OUT",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"totalCount\": \"1\",\n\t\"imdata\": [\n\t\t{\n\t\t\t\"l3extOut\": {\n\t\t\t\t\"attributes\": {\n\t\t\t\t\t\"annotation\": \"\",\n\t\t\t\t\t\"descr\": \"\",\n\t\t\t\t\t\"dn\": \"uni/tn-TN-MGMT_PASSIVEPROBE/out-L3OUT-MGMT_PASSIVEPROBE-XTCFW\",\n\t\t\t\t\t\"name\": \"L3OUT-MGMT_PASSIVEPROBE-XTCFW\",\n\t\t\t\t\t\"nameAlias\": \"\",\n\t\t\t\t\t\"status\": \"deleted\"\n\t\t\t\t},\n\t\t\t\t\"children\": [\n\n\t\t\t\t]\n\t\t\t}\n\t\t}\n\t]\n}"
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-TE/out-L3OUT-MGMT_PASSIVEPROBE-XTCFW.json"
+			},
+			"response": []
+		},
+		{
+			"name": "EPG Static Binding (VPC)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fvRsPathAtt\": {\n        \"attributes\": {\n            \"encap\": \"vlan-{{vlan}}\",\n            \"tDn\": \"topology/pod-{{POD_ID}}/protpaths-{{node}}/pathep-[{{interface}}]\",\n            \"instrImedcy\": \"immediate\",\n\t\t\t\"mode\": \"{{PORT_MODE}}\",\n            \"status\": \"created\"\n        },\n        \"children\": []\n    }\n}"
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-{{tenant}}/ap-{{approfile}}/epg-{{epgname}}.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Add Subnets to External EPG",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"l3extSubnet\": {\n        \"attributes\": {\n            \"dn\": \"uni/tn-TE/{{L3OUT}}/{{EXEPG}}/extsubnet-[{{SUBNETS}}]\",\n            \"ip\": \"{{SUBNETS}}\",\n            \"scope\": \"export-rtctrl,import-security,shared-rtctrl,shared-security\"\n        }\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni/tn-TE/{{L3OUT}}/{{EXEPG}}.json",
+				"description": "gg"
+			},
+			"response": []
+		},
+		{
+			"name": "Add Static routes",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"ipRouteP\": {\n        \"attributes\": {\n            \"dn\": \"uni/tn-TE/out-FP-ACI-L3OUT/lnodep-FP-ACI-NP/rsnodeL3OutAtt-[topology/pod-1/node-{{NODE}}]/rt-[{{SUBNETS}}]\",\n            \"ip\": \"{{SUBNETS}}\",\n            \"status\": \"created\"\n        },\n        \"children\": [\n            {\n                \"ipNexthopP\": {\n                    \"attributes\": {\n                        \"dn\": \"uni/tn-TE/out-FP-ACI-L3OUT/lnodep-FP-ACI-NP/rsnodeL3OutAtt-[topology/pod-1/node-{{NODE}}]/rt-[{{SUBNETS}}]/nh-[{{ipNexthopP}}]\",\n                        \"nhAddr\": \"{{ipNexthopP}}\",\n                        \"pref\": \"1\",\n                        \"status\": \"created\"\n                    },\n                    \"children\": []\n                }\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://10.31.31.201/api/node/mo/uni/tn-TE/out-{{L3OUT}}/lnodep-{{NodeProf}}/rsnodeL3OutAtt-[topology/pod-1/node-{{NODE}}]/rt-[{{SUBNETS}}].json"
+			},
+			"response": []
+		},
+		{
+			"name": "events",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://10.31.32.201/api/node/class/faultInst.json?query-target-filter=eq(faultInst.descr,\"VPC\")&order-by=faultInst.created|desc'",
+					"protocol": "https",
+					"host": [
+						"10",
+						"31",
+						"32",
+						"201"
+					],
+					"path": [
+						"api",
+						"node",
+						"class",
+						"faultInst.json"
+					],
+					"query": [
+						{
+							"key": "query-target-filter",
+							"value": "eq(faultInst.descr,\"VPC\")"
+						},
+						{
+							"key": "order-by",
+							"value": "faultInst.created|desc'"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "assign EGP to Physical Domain",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"fvRsDomAtt\": {\n\t\t\"attributes\": {\n\t\t\t\"tDn\": \"uni/phys-{{PHYSICALDOM}}\",\n\t\t\t\"status\": \"created\"\n\t\t},\n\t\t\"children\": []\n\t}\n}"
+				},
+				"url": "https://10.31.32.201/api/node/mo/uni/tn-{{tenant}}/ap-{{approfile}}/epg-{{epgname}}.json"
+			},
+			"response": []
+		},
+		{
+			"name": "query BD",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://10.31.32.201/api/node/mo/uni/tn-TE.json?query-target=children&target-subtree-class=fvBD&query-target-filter=wcard(fvBD.name,\"\tAVAYA\")",
+					"protocol": "https",
+					"host": [
+						"10",
+						"31",
+						"32",
+						"201"
+					],
+					"path": [
+						"api",
+						"node",
+						"mo",
+						"uni",
+						"tn-TE.json"
+					],
+					"query": [
+						{
+							"key": "query-target",
+							"value": "children"
+						},
+						{
+							"key": "target-subtree-class",
+							"value": "fvBD"
+						},
+						{
+							"key": "query-target-filter",
+							"value": "wcard(fvBD.name,\"\tAVAYA\")"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ACI OOB",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mgmtRsOoBStNode\": {\n        \"attributes\": {\n            \"tDn\": \"topology/pod-2/node-{{node}}\",\n            \"addr\": \"{{address}}\",\n            \"gw\": \"{{gw}}\",\n            \"status\": \"created\"\n        },\n        \"children\": []\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://10.31.31.201/api/node/mo/uni/tn-mgmt/mgmtp-default/oob-default/rsooBStNode-[topology/pod-2/node-{{node}}].json"
+			},
+			"response": []
+		},
+		{
+			"name": "Contracts",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"imdata\": [\r\n        {\r\n            \"vzBrCP\": {\r\n                \"attributes\": {\r\n                    \"dn\": \"uni/tn-TN-IAI/brc-CON-MGMT_PASSIVPROBE-NEMOS_PROBES-MGMT_PASSIVPROBE-EXT\",\r\n                    \"name\": \"CON-MGMT_PASSIVPROBE-NEMOS_PROBES-MGMT_PASSIVPROBE-EXT\",\r\n                    \"status\": \"deleted\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Contract",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"totalCount\": \"1\",\r\n\t\"imdata\": [\r\n\t\t{\r\n\t\t\t\"vzBrCP\": {\r\n\t\t\t\t\"attributes\": {\r\n\t\t\t\t\t\"dn\": \"uni/tn-TN-IAI/brc-CON-MGMT_PASSIVPROBE-NETSCOUT_PROBE-MGMT_PASSIVPROBE-XTCFW\",\r\n\t\t\t\t\t\"name\": \"CON-MGMT_PASSIVPROBE-NETSCOUT_PROBE-MGMT_PASSIVPROBE-XTCFW\",\r\n\t\t\t\t\t\"status\": \"deleted\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create BD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"totalCount\": \"1\",\r\n\t\"imdata\": [\r\n\t\t{\r\n\t\t\t\"vzBrCP\": {\r\n\t\t\t\t\"attributes\": {\r\n\t\t\t\t\t\"dn\": \"uni/tn-TN-IAI/brc-CON-MGMT_PASSIVPROBE-NETSCOUT_PROBE-MGMT_PASSIVPROBE-XTCFW\",\r\n\t\t\t\t\t\"name\": \"CON-MGMT_PASSIVPROBE-NETSCOUT_PROBE-MGMT_PASSIVPROBE-XTCFW\",\r\n\t\t\t\t\t\"status\": \"deleted\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete AP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"imdata\": [\r\n        {\r\n            \"fvAp\": {\r\n                \"attributes\": {\r\n                    \"dn\": \"uni/tn-TN-IAI/ap-AP-MGMT_PASSIVPROBE\",\r\n                    \"name\": \"AP-MGMT_PASSIVPROBE\",\r\n                    \"status\": \"deleted\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create AP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"imdata\": [\r\n        {\r\n            \"fvAp\": {\r\n                \"attributes\": {\r\n                    \"dn\": \"uni/tn-TN-IAI/ap-AP-MGMT_PASSIVPROBE\",\r\n                    \"name\": \"AP-MGMT_PASSIVPROBE\",\r\n                    \"status\": \"deleted\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create EPG",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"imdata\": [\r\n        {\r\n            \"fvAp\": {\r\n                \"attributes\": {\r\n                    \"dn\": \"uni/tn-TN-IAI/ap-AP-MGMT_PASSIVPROBE\",\r\n                    \"name\": \"AP-MGMT_PASSIVPROBE\",\r\n                    \"status\": \"deleted\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete BD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"imdata\": [\r\n\t\t{\r\n\t\t\t\"fvBD\": {\r\n\t\t\t\t\"attributes\": {\r\n\t\t\t\t\t\"dn\": \"uni/tn-TN-IAI/BD-BD-EXT-2538-NEMOS_PROBES\",\r\n\t\t\t\t\t\"status\": \"deleted\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete VRF",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"imdata\": [\r\n\t\t{\r\n\t\t\t\"fvBD\": {\r\n\t\t\t\t\"attributes\": {\r\n\t\t\t\t\t\"dn\": \"uni/tn-TN-IAI/BD-BD-EXT-2538-NEMOS_PROBES\",\r\n\t\t\t\t\t\"status\": \"deleted\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete L3OUT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"imdata\": [\r\n\t\t{\r\n\t\t\t\"fvBD\": {\r\n\t\t\t\t\"attributes\": {\r\n\t\t\t\t\t\"dn\": \"uni/tn-TN-IAI/BD-BD-EXT-2538-NEMOS_PROBES\",\r\n\t\t\t\t\t\"status\": \"deleted\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "BD Unicast",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"totalCount\": \"1\",\r\n    \"imdata\": [\r\n        {\r\n            \"fvBD\": {\r\n                \"attributes\": {\r\n                    \"dn\": \"uni/tn-TN-IAI/BD-BD-OUM\",\r\n                    \"status\": \"\",\r\n                    \"unicastRoute\": \"yes\"\r\n\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://{{apic}}/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create VPC Interface",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"infraAccBndlGrp\": {\r\n        \"attributes\": {\r\n            \"dn\": \"uni/infra/funcprof/accbundle-{{VPC_NAME}}_VPC\",\r\n            \"name\": \"{{VPC_NAME}}_VPC\",\r\n            \"lagT\": \"node\",\r\n            \"status\": \"created\"\r\n        },\r\n        \"children\": [\r\n            {\r\n                \"infraRsStpIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnStpIfPolName\": \"BPDU-Filter-Enabled\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsQosIngressDppIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnQosDppPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsStormctrlIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnStormctrlIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsQosEgressDppIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnQosDppPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsMonIfInfraPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnMonInfraPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsMcpIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnMcpIfPolName\": \"MCP-Enabled\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsMacsecIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnMacsecIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsQosSdIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnQosSdIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsAttEntP\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tDn\": \"uni/infra/attentp-AEP-DC\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsCdpIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnCdpIfPolName\": \"CDP-Disabled\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsL2IfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnL2IfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsQosDppIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnQosDppPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsCoppIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnCoppIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsQosPfcIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnQosPfcIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsHIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnFabricHIfPolName\": \"Speed-25G\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsL2PortSecurityPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnL2PortSecurityPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsL2PortAuthPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnL2PortAuthPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsLacpPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnLacpLagPolName\": \"PC-LACP-Active\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsFcIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnFcIfPolName\": \"\"\r\n                    }\r\n                }\r\n            },\r\n            {\r\n                \"infraRsLldpIfPol\": {\r\n                    \"attributes\": {\r\n                        \"annotation\": \"\",\r\n                        \"tnLldpIfPolName\": \"LLDP-Enabled\"\r\n                    }\r\n                }\r\n            }\r\n        ]\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://10.99.17.11/api/node/mo/uni.json"
+			},
+			"response": []
+		},
+		{
+			"name": "Create VPC Interface Selector",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"infraAccPortP\": {\r\n        \"attributes\": {\r\n            \"annotation\": \"\",\r\n            \"descr\": \"\",\r\n            \"dn\": \"uni/infra/accportprof-Interface-Profile-{{NODE}}\",\r\n            \"name\": \"Interface-Profile-{{NODE}}\",\r\n            \"nameAlias\": \"\",\r\n            \"ownerKey\": \"\",\r\n            \"ownerTag\": \"\"\r\n        },\r\n        \"children\": [\r\n            {\r\n                \"infraHPortS\": {\r\n                    \"attributes\": {\r\n                        \"name\": \"IS-{{SERVER}}\",\r\n                        \"type\": \"range\",\r\n                        \"status\": \"created\"\r\n                    },\r\n                    \"children\": [\r\n                        {\r\n                            \"infraRsAccBaseGrp\": {\r\n                                \"attributes\": {\r\n                                    \"tDn\": \"uni/infra/funcprof/accbundle-{{VPC}}\"\r\n                                }\r\n                            }\r\n                        },\r\n                        {\r\n                            \"infraPortBlk\": {\r\n                                \"attributes\": {\r\n                                    \"fromCard\": \"1\",\r\n                                    \"fromPort\": \"{{PORT1}}\",\r\n                                    \"name\": \"block2\",\r\n                                    \"toCard\": \"1\",\r\n                                    \"toPort\": \"{{PORT2}}\"\r\n                                }\r\n                            }\r\n                        }\r\n                    ]\r\n                }\r\n            }\r\n        ]\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://10.99.17.11/api/node/mo/uni.json"
+			},
+			"response": []
+		}
+	]
+}
